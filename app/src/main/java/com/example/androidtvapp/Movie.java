@@ -1,0 +1,46 @@
+package com.example.androidtvapp;
+
+import java.io.Serializable;
+import java.net.URI;
+import java.net.URISyntaxException;
+
+public class Movie implements Serializable {
+    private long id;
+    private String title;
+    private String studio;
+    private String description;
+    private String cardImageUrl;
+    private String backgroundImageUrl;
+    private String videoUrl;
+
+    public Movie() {}
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public String getStudio() { return studio; }
+    public void setStudio(String studio) { this.studio = studio; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getCardImageUrl() { return cardImageUrl; }
+    public void setCardImageUrl(String url) { this.cardImageUrl = url; }
+
+    public String getBackgroundImageUrl() { return backgroundImageUrl; }
+    public void setBackgroundImageUrl(String url) { this.backgroundImageUrl = url; }
+
+    public String getVideoUrl() { return videoUrl; }
+    public void setVideoUrl(String url) { this.videoUrl = url; }
+
+    public URI getCardImageURI() {
+        try {
+            return new URI(getCardImageUrl());
+        } catch (URISyntaxException e) {
+            return null;
+        }
+    }
+}
